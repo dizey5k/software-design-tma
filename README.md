@@ -45,3 +45,21 @@ git clone --recurse-submodules
 cd software-design-tma
 docker compose up -d --build
 ```
+
+---
+
+## 🧪 Тестирование и расчёт нагрузки
+
+Подробные расчёты нагрузки (10 000 / 100 000 DAU, трафик, хранение БД $> 5$ лет) и результаты прогонов приведены в [LOAD_AND_TESTING_REPORT.md](./LOAD_AND_TESTING_REPORT.md).
+
+Запуск unit- и интеграционных тестов (из директории `backend`):
+```bash
+.\venv\Scripts\pytest.exe -v
+```
+
+Запуск нагрузочного тестирования (профиль 80% Read / 20% Write):
+```bash
+.\venv\Scripts\python.exe tests\load_test.py --users 20 --requests 400
+# Или против поднятого сервиса:
+.\venv\Scripts\python.exe tests\load_test.py --users 20 --requests 400 --url http://localhost:8000
+```
